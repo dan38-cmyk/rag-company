@@ -1,0 +1,1 @@
+"""Inspectable SQL learning assistant."""

@@ -1,0 +1,380 @@
+{
+  "inventory": [
+    {
+      "item": "Notebook",
+      "stock": 45,
+      "price": 8.0
+    },
+    {
+      "item": "Water Bottle",
+      "stock": 30,
+      "price": 15.0
+    },
+    {
+      "item": "Backpack",
+      "stock": 12,
+      "price": 35.0
+    }
+  ],
+  "sales": [
+    {
+      "month": "2026-06",
+      "item": "Notebook",
+      "employee": "Bob Miller",
+      "units": 12
+    },
+    {
+      "month": "2026-06",
+      "item": "Water Bottle",
+      "employee": "Bob Miller",
+      "units": 7
+    },
+    {
+      "month": "2026-06",
+      "item": "Backpack",
+      "employee": "Bob Miller",
+      "units": 3
+    },
+    {
+      "month": "2026-06",
+      "item": "Notebook",
+      "employee": "Maya Chen",
+      "units": 18
+    },
+    {
+      "month": "2026-06",
+      "item": "Water Bottle",
+      "employee": "Maya Chen",
+      "units": 9
+    },
+    {
+      "month": "2026-06",
+      "item": "Backpack",
+      "employee": "Maya Chen",
+      "units": 4
+    },
+    {
+      "month": "2026-06",
+      "item": "Notebook",
+      "employee": "Jordan Lee",
+      "units": 14
+    },
+    {
+      "month": "2026-06",
+      "item": "Water Bottle",
+      "employee": "Jordan Lee",
+      "units": 8
+    },
+    {
+      "month": "2026-06",
+      "item": "Backpack",
+      "employee": "Jordan Lee",
+      "units": 3
+    },
+    {
+      "month": "2026-07",
+      "item": "Notebook",
+      "employee": "Bob Miller",
+      "units": 15
+    },
+    {
+      "month": "2026-07",
+      "item": "Water Bottle",
+      "employee": "Bob Miller",
+      "units": 8
+    },
+    {
+      "month": "2026-07",
+      "item": "Backpack",
+      "employee": "Bob Miller",
+      "units": 4
+    },
+    {
+      "month": "2026-07",
+      "item": "Notebook",
+      "employee": "Maya Chen",
+      "units": 20
+    },
+    {
+      "month": "2026-07",
+      "item": "Water Bottle",
+      "employee": "Maya Chen",
+      "units": 10
+    },
+    {
+      "month": "2026-07",
+      "item": "Backpack",
+      "employee": "Maya Chen",
+      "units": 5
+    },
+    {
+      "month": "2026-07",
+      "item": "Notebook",
+      "employee": "Jordan Lee",
+      "units": 16
+    },
+    {
+      "month": "2026-07",
+      "item": "Water Bottle",
+      "employee": "Jordan Lee",
+      "units": 8
+    },
+    {
+      "month": "2026-07",
+      "item": "Backpack",
+      "employee": "Jordan Lee",
+      "units": 4
+    },
+    {
+      "month": "2026-08",
+      "item": "Notebook",
+      "employee": "Bob Miller",
+      "units": 18
+    },
+    {
+      "month": "2026-08",
+      "item": "Water Bottle",
+      "employee": "Bob Miller",
+      "units": 9
+    },
+    {
+      "month": "2026-08",
+      "item": "Backpack",
+      "employee": "Bob Miller",
+      "units": 5
+    },
+    {
+      "month": "2026-08",
+      "item": "Notebook",
+      "employee": "Maya Chen",
+      "units": 23
+    },
+    {
+      "month": "2026-08",
+      "item": "Water Bottle",
+      "employee": "Maya Chen",
+      "units": 11
+    },
+    {
+      "month": "2026-08",
+      "item": "Backpack",
+      "employee": "Maya Chen",
+      "units": 6
+    },
+    {
+      "month": "2026-08",
+      "item": "Notebook",
+      "employee": "Jordan Lee",
+      "units": 17
+    },
+    {
+      "month": "2026-08",
+      "item": "Water Bottle",
+      "employee": "Jordan Lee",
+      "units": 10
+    },
+    {
+      "month": "2026-08",
+      "item": "Backpack",
+      "employee": "Jordan Lee",
+      "units": 4
+    },
+    {
+      "month": "2026-09",
+      "item": "Notebook",
+      "employee": "Bob Miller",
+      "units": 17
+    },
+    {
+      "month": "2026-09",
+      "item": "Water Bottle",
+      "employee": "Bob Miller",
+      "units": 10
+    },
+    {
+      "month": "2026-09",
+      "item": "Backpack",
+      "employee": "Bob Miller",
+      "units": 5
+    },
+    {
+      "month": "2026-09",
+      "item": "Notebook",
+      "employee": "Maya Chen",
+      "units": 22
+    },
+    {
+      "month": "2026-09",
+      "item": "Water Bottle",
+      "employee": "Maya Chen",
+      "units": 12
+    },
+    {
+      "month": "2026-09",
+      "item": "Backpack",
+      "employee": "Maya Chen",
+      "units": 5
+    },
+    {
+      "month": "2026-09",
+      "item": "Notebook",
+      "employee": "Jordan Lee",
+      "units": 20
+    },
+    {
+      "month": "2026-09",
+      "item": "Water Bottle",
+      "employee": "Jordan Lee",
+      "units": 11
+    },
+    {
+      "month": "2026-09",
+      "item": "Backpack",
+      "employee": "Jordan Lee",
+      "units": 5
+    },
+    {
+      "month": "2026-10",
+      "item": "Notebook",
+      "employee": "Bob Miller",
+      "units": 20
+    },
+    {
+      "month": "2026-10",
+      "item": "Water Bottle",
+      "employee": "Bob Miller",
+      "units": 11
+    },
+    {
+      "month": "2026-10",
+      "item": "Backpack",
+      "employee": "Bob Miller",
+      "units": 6
+    },
+    {
+      "month": "2026-10",
+      "item": "Notebook",
+      "employee": "Maya Chen",
+      "units": 24
+    },
+    {
+      "month": "2026-10",
+      "item": "Water Bottle",
+      "employee": "Maya Chen",
+      "units": 14
+    },
+    {
+      "month": "2026-10",
+      "item": "Backpack",
+      "employee": "Maya Chen",
+      "units": 6
+    },
+    {
+      "month": "2026-10",
+      "item": "Notebook",
+      "employee": "Jordan Lee",
+      "units": 21
+    },
+    {
+      "month": "2026-10",
+      "item": "Water Bottle",
+      "employee": "Jordan Lee",
+      "units": 12
+    },
+    {
+      "month": "2026-10",
+      "item": "Backpack",
+      "employee": "Jordan Lee",
+      "units": 6
+    },
+    {
+      "month": "2026-11",
+      "item": "Notebook",
+      "employee": "Bob Miller",
+      "units": 24
+    },
+    {
+      "month": "2026-11",
+      "item": "Water Bottle",
+      "employee": "Bob Miller",
+      "units": 13
+    },
+    {
+      "month": "2026-11",
+      "item": "Backpack",
+      "employee": "Bob Miller",
+      "units": 7
+    },
+    {
+      "month": "2026-11",
+      "item": "Notebook",
+      "employee": "Maya Chen",
+      "units": 28
+    },
+    {
+      "month": "2026-11",
+      "item": "Water Bottle",
+      "employee": "Maya Chen",
+      "units": 15
+    },
+    {
+      "month": "2026-11",
+      "item": "Backpack",
+      "employee": "Maya Chen",
+      "units": 8
+    },
+    {
+      "month": "2026-11",
+      "item": "Notebook",
+      "employee": "Jordan Lee",
+      "units": 23
+    },
+    {
+      "month": "2026-11",
+      "item": "Water Bottle",
+      "employee": "Jordan Lee",
+      "units": 14
+    },
+    {
+      "month": "2026-11",
+      "item": "Backpack",
+      "employee": "Jordan Lee",
+      "units": 7
+    }
+  ],
+  "employees": [
+    {
+      "name": "Bob Miller",
+      "role": "Sales Associate",
+      "department": "Sales"
+    },
+    {
+      "name": "Maya Chen",
+      "role": "Senior Sales Associate",
+      "department": "Sales"
+    },
+    {
+      "name": "Jordan Lee",
+      "role": "Sales Associate",
+      "department": "Sales"
+    },
+    {
+      "name": "Alex Rivera",
+      "role": "Store Manager",
+      "department": "Operations"
+    },
+    {
+      "name": "Taylor Morgan",
+      "role": "Inventory Coordinator",
+      "department": "Inventory"
+    }
+  ],
+  "monthly_revenue_targets": {
+    "2026-06": 900,
+    "2026-07": 1100,
+    "2026-08": 1300,
+    "2026-09": 1500,
+    "2026-10": 1700,
+    "2026-11": 1900
+  }
+}
