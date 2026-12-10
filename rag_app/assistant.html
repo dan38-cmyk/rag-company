@@ -16,9 +16,10 @@ function addEvidence(item, answer, chunks, generated){
   details.append(list);const sourceLink=document.createElement('a');sourceLink.href='/data';sourceLink.textContent='Open the company data dashboard';details.append(sourceLink);item.append(details);
   if(!generated)return;
   const body=item.querySelector('p');body.replaceChildren();
-  for(const part of answer.split(/(\[[^\]]+\])/g)){
+  for(const part of answer.split(/(\[[^\]]+\]|\*\*[^*\n]+\*\*)/g)){
     const references=part.startsWith('[')&&part.endsWith(']')?part.slice(1,-1).split(/\s*,\s*/):[];
-    if(references.length&&references.every(id=>/^company-\d+$/.test(id))){references.forEach((id,index)=>{if(index)body.append(document.createTextNode(' '));if(!ids.has(id)){body.append(document.createTextNode('[source unavailable]'));return}const link=document.createElement('a');link.className='source-ref';link.href=`#source-${number}-${id}`;link.textContent=`[${ids.get(id)}]`;link.setAttribute('aria-label',`View source ${ids.get(id)}`);link.addEventListener('click',()=>{details.open=true});body.append(link)})}
+    if(references.length&&references.every(id=>/^company-\d+$/.test(id))){if(references.some(id=>!ids.has(id)))body.append(document.createTextNode(' [source unavailable]'))}
+    else if(part.startsWith('**')&&part.endsWith('**')){const strong=document.createElement('strong');strong.textContent=part.slice(2,-2);body.append(strong)}
     else body.append(document.createTextNode(part));
   }
 }
