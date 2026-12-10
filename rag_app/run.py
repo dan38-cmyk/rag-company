@@ -20,6 +20,9 @@ from rag_app import vector
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = Path(os.environ.get('RAG_RUNTIME', str(ROOT / 'runtime')))
+BASE_PATH = os.environ.get('NORTHLINE_BASE_PATH', '').rstrip('/')
+if BASE_PATH and not re.fullmatch(r'/[A-Za-z0-9_-]+', BASE_PATH):
+    raise ValueError('NORTHLINE_BASE_PATH must be a single URL path segment.')
 URL = 'https://www.postgresql.org/docs/18/tutorial-agg.html'
 QUESTION = 'What item sells the most?'
 DEMO_USERS = {'daniel': ('ceo', '15324f189e161ab255a08046d8db8e39', '8f2eb5d1fd39724fc6edeaa156d8c7cf856c06ac9afff472f25522a6510f6e2d'), 'bob': ('staff', 'a6fff16f67fb3cc8e448363cb7d78589', '4e8646d9797e53be06852fbee27a1ccb3a9e1888a31d7cf7daa2630abab1370d')}
@@ -299,7 +302,7 @@ class Handler(BaseHTTPRequestHandler):
         token_hash = hashlib.sha256(token.encode('ascii')).hexdigest()
         con = database()
         try:
-            session = con.execute('SELECT username FROM sessions WHERE token_hash=?', (token_hash,)).fetchone()
+            session = con.execute('SELECT username FROM sessions WHERE token_hash=? AND created_at>=?', (token_hash, int(time.time()) - 43200)).fetchone()
         finally:
             con.close()
         if not session or session['username'] not in DEMO_USERS:
@@ -339,7 +342,7 @@ class Handler(BaseHTTPRequestHandler):
                     os.environ.get('GROQ_API_KEY'))})
         if self.path in ('/assistant', '/data') and self.current_role() == 'public':
             self.send_response(302)
-            self.send_header('Location', '/login')
+            self.send_header('Location', BASE_PATH + '/login')
             self.send_header('Cache-Control', 'no-store')
             self.end_headers()
             return
@@ -347,7 +350,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         page_name = {'/': 'index.html', '/login': 'login.html', '/assistant': 'assistant.html', '/data': 'data.html'}[self.path]
-        page = (Path(__file__).parent / page_name).read_bytes()
+        page = (Path(__file__).parent / page_name).read_text(encoding='utf-8')
+        if BASE_PATH:
+            page = re.sub(r'''(["'])/(?!/)(?=[A-Za-z]|["'])''', lambda match: match.group(1) + BASE_PATH + '/', page)
+        page = page.encode('utf-8')
         self.send_response(200)
         self.send_header('Content-Type', 'text/html; charset=utf-8')
         self.send_header('Cache-Control', 'no-store')
@@ -391,10 +397,12 @@ class Handler(BaseHTTPRequestHandler):
                         con.execute('INSERT INTO sessions VALUES (?,?,?)', (hashlib.sha256(token.encode('ascii')).hexdigest(), username.strip().lower(), int(time.time())))
                 finally:
                     con.close()
-                return self.send_json(200, {'role': role, 'username': username.strip().lower()}, f'northline_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=315360000')
+                secure = '; Secure' if self.headers.get('X-Forwarded-Proto') == 'https' else ''
+                return self.send_json(200, {'role': role, 'username': username.strip().lower()}, f'northline_session={token}; HttpOnly; SameSite=Strict; Path={BASE_PATH or "/"}; Max-Age=43200{secure}')
             if self.path == '/logout':
                 self.revoke_session()
-                return self.send_json(200, {'role': 'public', 'username': None}, 'northline_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0')
+                secure = '; Secure' if self.headers.get('X-Forwarded-Proto') == 'https' else ''
+                return self.send_json(200, {'role': 'public', 'username': None}, f'northline_session=; HttpOnly; SameSite=Strict; Path={BASE_PATH or "/"}; Max-Age=0{secure}')
             role = self.current_role()
             if role == 'public':
                 return self.send_json(401, {'status': 'authentication_required', 'message': 'Sign in to use the company assistant.'})
